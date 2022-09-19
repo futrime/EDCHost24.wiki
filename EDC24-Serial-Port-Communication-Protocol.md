@@ -1,11 +1,12 @@
 This is the EDC24 Serial Port Communication Protocol Documentation. Every message in the communication is appended with a 8-bit XOR checksum, which can be calculated by the program below:
 
 ```c
-char GetChecksum(const std::vector<char>& source) {
+char GetChecksum(const char source[], int count) {
   char checksum = 0;
-  for (const auto& ch: source) {
-    checksum ^= checksum;
+  for (int i = 0; i < count; ++i) {
+    checksum ^= source[i];
   }
+  return checksum;
 }
 ```
 
