@@ -21,3 +21,11 @@ Both the host and the slaves should calculate the checksum when sending and rece
 | Int | 4 | -2147483648 to 2147483647 |  |
 | Unsigned Int | 4 | 0 to 4294967295 |  |
 | Double | 8 |  | A 64-bit double-precision number |
+
+## Communication Process
+
+_to be implemented_
+
+## Messages
+
+_to be implemented_
