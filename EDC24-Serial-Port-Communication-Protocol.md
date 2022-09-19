@@ -27,23 +27,25 @@ Therefore, every packet shares the identical structure as belows:
 | 3 to N+2 |  | The data |
 | N+3 | Byte | The checksum |
 
-> Note: The slave should ONLY process the packet IDs listed below and DROP other packets, for there are some other packet IDs for debugging not listed.
-
 ## Data Types
 
 | Type | Size (Bytes) | Range | Notes |
 |---|---|---|---|
-| Byte | 1 | 0 to 255 |  |
-| Boolean | 1 | 0 or 1 | A Byte treated as boolean, 0 is false but anything greater then that is true |
-| Int | 4 | -2147483648 to 2147483647 |  |
-| Unsigned Int | 4 | 0 to 4294967295 |  |
+| Byte | 1 | $[0, 255]$ |  |
+| Boolean | 1 | ${0, 1}$ | A Byte treated as boolean, 0 is false but anything greater then that is true |
+| Int | 4 | $[-2147483648, 2147483647]$ |  |
+| Unsigned Int | 4 | $[0, 4294967295]$ |  |
 | Double | 8 |  | A 64-bit double-precision number |
-| Position | 8 | (0 to 254, 0 to 254) | A position vector containing two Ints |
-| Array<Type> | (The size of the type) * (The number) + 2| An array, whose first two bytes are the number of elements in the array |
+| Position | 8 | $(x, y), x, y \in [0, 254]$ | A position vector |
+| Array<Type> | $\text{Type size} \times \text{Number of elements} + 2$ | An array, whose first two bytes are the number of elements in the array |
 
 ## Communication Process
 
-_to be implemented_
+* When the slave sends **Packet 0x00** to the host, the host will respond with **Packet 0x01**.
+* The slave can always send **Packet 0x02** to the host, but the host will not respond anyway.
+* The host sends **Packet 0x05** to the slave per 0.1 seconds.
+
+> Warning: The slave should ONLY process the packet IDs listed below and DROP other packets, for there are some other packet IDs for debugging not listed.
 
 ## Messages
 
