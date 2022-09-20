@@ -32,7 +32,7 @@ Therefore, every packet shares the identical structure as belows:
 | Type | Size (Bytes) | Range | Notes |
 |---|---|---|---|
 | Byte | 1 | $[0, 255]$ |  |
-| Boolean | 1 | $\{0, 1\}$ | A Byte treated as boolean, 0 is false but anything greater then that is true |
+| Boolean | 1 | $\set{0, 1}$ | A Byte treated as boolean, 0 is false but anything greater then that is true |
 | Int | 4 | $[-2147483648, 2147483647]$ |  |
 | Unsigned Int | 4 | $[0, 4294967295]$ |  |
 | Double | 8 |  | A 64-bit double-precision number |
