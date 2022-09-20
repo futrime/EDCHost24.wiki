@@ -37,7 +37,7 @@ Therefore, every packet shares the identical structure as belows:
 | Unsigned Int | 4 | $[0, 4294967295]$ |  |
 | Double | 8 |  | A 64-bit double-precision number |
 | Position | 8 | $(x, y), x, y \in [0, 254]$ | A position vector |
-| Array<Type> | $\text{Type size} \times \text{Number of elements} + 2$ | An array, whose first two bytes are the number of elements in the array |
+| Array<Type> | $\text{Type size} \times \text{Number of elements} + 4$ | An array, whose first four bytes are the number of elements in the array |
 
 ## Communication Process
 
