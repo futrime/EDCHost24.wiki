@@ -36,8 +36,8 @@ Therefore, every packet shares the identical structure as belows:
 | Int | 4 | `None` |  |
 | Unsigned Int | 4 | `None` |  |
 | Double | 8 | `None` | A 64-bit double-precision number |
-| List&lt;Type&gt; | $\text{Type size} \times \text{n} + 4$ | `[n: Int, Type, ...]` | Indeterminate length. `n` is the number of elements in the list. |
-| Tuple&lt;Type, N&gt; | $\text{Type size} \times \text{N}$ | `[Type, ...]` | Fixed length |
+| List&lt;Type&gt; | $\text{Type.Size} \times \text{n} + 4$ | `[n: Int, Type, ...]` | Indeterminate length. `n` is the number of elements in the list. |
+| Tuple&lt;Type, N&gt; | $\text{Type.Size} \times \text{N}$ | `[Type, ...]` | Fixed length |
 | Position | 8 | `[x: Int, y: Int]` | A position vector |
 | Order | 25 | `[departure_position: Position, destination_position: Position, remaining_time: Double, is_taken: Bool]` | The information of an order |
 
