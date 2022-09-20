@@ -16,14 +16,14 @@ char GetChecksum(const char source[], int count) {
 }
 ```
 
-Both the host and the slaves should calculate the checksum when sending and receiving messages. If the calculated checksum doesn't match the checksum appended to the message, the message should be dropped in order to prevent unexpected exceptions.
+Both the host and the slaves should calculate the checksum of the data when sending and receiving messages. If the calculated checksum doesn't match the checksum in the message, the message should be dropped in order to prevent unexpected exceptions.
 
 Therefore, every packet shares the identical structure as belows:
 
 | Byte | Type | Notes |
 |---|---|---|
 | 0 | Byte | The packet ID |
-| 1 to 4 | Int | The number of bytes of the data (N) |
+| 1 to 4 | Unsigned Int | The number of bytes of the data (N) |
 | 5 | Byte | The checksum of the data |
 | 6 to N+5 |  | The data |
 
