@@ -29,15 +29,17 @@ Therefore, every packet shares the identical structure as belows:
 
 ## Data Types
 
-| Type | Size (Bytes) | Range | Notes |
+| Type | Size (Bytes) | Structure | Notes |
 |---|---|---|---|
-| Byte | 1 | $[0, 255]$ |  |
-| Boolean | 1 | $\set{0, 1}$ | A Byte treated as boolean, 0 is false but anything greater then that is true |
-| Int | 4 | $[-2147483648, 2147483647]$ |  |
-| Unsigned Int | 4 | $[0, 4294967295]$ |  |
-| Double | 8 |  | A 64-bit double-precision number |
-| Position | 8 | $(x, y), x, y \in [0, 254]$ | A position vector |
-| Array<Type> | $\text{Type size} \times \text{Number of elements} + 4$ | An array, whose first four bytes are the number of elements in the array |
+| Byte | 1 | None |  |
+| Bool | 1 | None | A Byte treated as boolean, 0 is false but anything greater then that is true |
+| Int | 4 | None |  |
+| Unsigned Int | 4 | None |  |
+| Double | 8 | None | A 64-bit double-precision number |
+| List<Type> | $\text{Type size} \times \text{n} + 4$ | [n: Int, Type, ...] | Indeterminate length. `n` is the number of elements in the list. |
+| Tuple<Type, N> | $\text{Type size} \times \text{N}$ | [Type, ...] | Fixed length |
+| Position | 8 | [x: Int, y: Int] | A position vector |
+| Order | 25 | [departure_position: Position, destination_position: Position, remaining_time: Double, is_taken: Bool] | The information of an order |
 
 ## Communication Process
 
@@ -58,8 +60,9 @@ Therefore, every packet shares the identical structure as belows:
 | Packet ID | Send From | Field Name | Field Type | Notes |
 |---|---|---|---|---|
 | 0x01 | Host | Obstacle Position List | Array<Position> | A list of the positions of obstacles |
-||| Own Side's Charging Pile Position List | Array<Position> | A list of the positions of own side's charging piles |
-||| Opponent's Charging Pile Position List | Array<Position> | A list of the positions of opponent's charging piles |
+||| Round Number | Int | 1: Round 1; 2: Round 2; 3: Round 2 Overtime |
+||| Own Side's Charging Pile Position List | List<Position> | A list of the positions of own side's charging piles |
+||| Opponent's Charging Pile Position List | List<Position> | A list of the positions of opponent's charging piles |
 
 * Set a charging pile
 
@@ -72,5 +75,5 @@ Therefore, every packet shares the identical structure as belows:
 | Packet ID | Send From | Field Name | Field Type | Notes |
 |---|---|---|---|---|
 | 0x05 | Host | Vehicle Position | Position | A list of the position of the vehicle |
-||| Departure Position List | Array<Position> | A list of the positions of the departures of the orders |
-||| Destination Position List | Array<Position> | A list of the positions of the destinations of the orders, with the same number of items as the previous field |
+||| Mileage | Double | The distance left the vehicle can move |
+||| Order List | List<Order> | A list of the orders |
