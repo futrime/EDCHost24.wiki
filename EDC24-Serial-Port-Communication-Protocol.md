@@ -1,10 +1,10 @@
 This is the EDC24 Serial Port Communication Protocol Documentation.
 
-The first byte of every message is the packet ID, which indicates what type the packet is.
+The 1st byte is the packet ID, which indicates what type the packet is.
 
-The second and the third byte of every message is the number of bytes of the data.
+The 2nd to 5th bytes are the number of bytes of the data.
 
-Every message in the communication is appended with a 8-bit XOR checksum, which can be calculated by the program below:
+The 6th byte is a XOR checksum byte, which can be calculated by the program below:
 
 ```c
 char GetChecksum(const char source[], int count) {
@@ -23,9 +23,9 @@ Therefore, every packet shares the identical structure as belows:
 | Byte | Type | Notes |
 |---|---|---|
 | 0 | Byte | The packet ID |
-| 1 and 2 | Int | The number of bytes (N) |
-| 3 to N+2 |  | The data |
-| N+3 | Byte | The checksum |
+| 1 to 4 | Int | The number of bytes of the data (N) |
+| 5 | Byte | The checksum of the data |
+| 6 to N+5 |  | The data |
 
 ## Data Types
 
