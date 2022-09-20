@@ -31,21 +31,23 @@ Therefore, every packet shares the identical structure as belows:
 
 | Type | Size (Bytes) | Structure | Notes |
 |---|---|---|---|
-| Byte | 1 | None |  |
-| Bool | 1 | None | A Byte treated as boolean, 0 is false but anything greater then that is true |
-| Int | 4 | None |  |
-| Unsigned Int | 4 | None |  |
-| Double | 8 | None | A 64-bit double-precision number |
-| List<Type> | $\text{Type size} \times \text{n} + 4$ | [n: Int, Type, ...] | Indeterminate length. `n` is the number of elements in the list. |
-| Tuple<Type, N> | $\text{Type size} \times \text{N}$ | [Type, ...] | Fixed length |
-| Position | 8 | [x: Int, y: Int] | A position vector |
-| Order | 25 | [departure_position: Position, destination_position: Position, remaining_time: Double, is_taken: Bool] | The information of an order |
+| Byte | 1 | `None` |  |
+| Bool | 1 | `None` | A Byte treated as boolean, 0 is false but anything greater then that is true |
+| Int | 4 | `None` |  |
+| Unsigned Int | 4 | `None` |  |
+| Double | 8 | `None` | A 64-bit double-precision number |
+| List&lt;Type&gt; | $\text{Type size} \times \text{n} + 4$ | `[n: Int, Type, ...]` | Indeterminate length. `n` is the number of elements in the list. |
+| Tuple&lt;Type, N&gt; | $\text{Type size} \times \text{N}$ | `[Type, ...]` | Fixed length |
+| Position | 8 | `[x: Int, y: Int]` | A position vector |
+| Order | 25 | `[departure_position: Position, destination_position: Position, remaining_time: Double, is_taken: Bool]` | The information of an order |
 
 ## Communication Process
 
-* When the slave sends **Packet 0x00** to the host, the host will respond with **Packet 0x01**.
+We consider 0.1s as a tick.
+
+* When the slave sends **Packet 0x00** to the host, the host will respond with **Packet 0x01** the next tick.
 * The slave can always send **Packet 0x02** to the host, but the host will not respond anyway.
-* The host sends **Packet 0x05** to the slave per 0.1 seconds.
+* The host sends **Packet 0x05** to the slave per tick unless the slave sends **Packet 0x00** last tick.
 
 > Warning: The slave should ONLY process the packet IDs listed below and DROP other packets, for there are some other packet IDs for debugging not listed.
 
@@ -59,10 +61,10 @@ Therefore, every packet shares the identical structure as belows:
 
 | Packet ID | Send From | Field Name | Field Type | Notes |
 |---|---|---|---|---|
-| 0x01 | Host | Obstacle Position List | Array<Position> | A list of the positions of obstacles |
+| 0x01 | Host | Obstacle Position List | Array&lt;Position&gt; | A list of the positions of obstacles |
 ||| Round Number | Int | 1: Round 1; 2: Round 2; 3: Round 2 Overtime |
-||| Own Side's Charging Pile Position List | List<Position> | A list of the positions of own side's charging piles |
-||| Opponent's Charging Pile Position List | List<Position> | A list of the positions of opponent's charging piles |
+||| Own Side's Charging Pile Position List | List&lt;Position&gt; | A list of the positions of own side's charging piles |
+||| Opponent's Charging Pile Position List | List&lt;Position&gt; | A list of the positions of opponent's charging piles |
 
 * Set a charging pile
 
@@ -76,4 +78,4 @@ Therefore, every packet shares the identical structure as belows:
 |---|---|---|---|---|
 | 0x05 | Host | Vehicle Position | Position | A list of the position of the vehicle |
 ||| Mileage | Double | The distance left the vehicle can move |
-||| Order List | List<Order> | A list of the orders |
+||| Order List | List&lt;Order&gt; | A list of the orders |
