@@ -38,8 +38,10 @@ Therefore, every packet shares the identical structure as belows:
 | Double | 8 | `None` | A 64-bit double-precision number |
 | List&lt;Type&gt; | $\text{Type.Size} \times \text{n} + 4$ | `[n: Int, Type, ...]` | Indeterminate length. `n` is the number of elements in the list. |
 | Tuple&lt;Type, N&gt; | $\text{Type.Size} \times \text{N}$ | `[Type, ...]` | Fixed length |
-| Position | 8 | `[x: Int, y: Int]` | A position vector |
-| Order | 25 | `[departure_position: Position, destination_position: Position, remaining_time: Double, is_taken: Bool]` | The information of an order |
+| Position | 8 | `[x: Int, y: Int]` ||
+| ChargingPile | 8 | `[position: Position]` ||
+| Obstacle | 8 | `[position: Position]` ||
+| Order | 25 | `[departure_position: Position, destination_position: Position, scheduled_time: Double, is_taken: Bool]` ||
 
 ## Communication Process
 
@@ -61,10 +63,11 @@ We consider 0.1s as a tick.
 
 | Packet ID | Send From | Field Name | Field Type | Notes |
 |---|---|---|---|---|
-| 0x01 | Host | Obstacle Position List | Array&lt;Position&gt; | A list of the positions of obstacles |
-||| Round Number | Int | 1: Round 1; 2: Round 2; 3: Round 2 Overtime |
-||| Own Side's Charging Pile Position List | List&lt;Position&gt; | A list of the positions of own side's charging piles |
-||| Opponent's Charging Pile Position List | List&lt;Position&gt; | A list of the positions of opponent's charging piles |
+| 0x01 | Host | Obstacle List | List&lt;Obstacle&gt; | A list of obstacles |
+||| Stage | Byte | 0: None; 1: First half; 2: Second half; 3: Overtime |
+||| Duration | Double | The duration of the stage |
+||| Own Side's Charging Pile List | List&lt;Position&gt; | A list of own side's charging piles |
+||| Opponent's Charging Pile List | List&lt;Position&gt; | A list of opponent's charging piles |
 
 * Set a charging pile
 
@@ -76,6 +79,9 @@ We consider 0.1s as a tick.
 
 | Packet ID | Send From | Field Name | Field Type | Notes |
 |---|---|---|---|---|
-| 0x05 | Host | Vehicle Position | Position | A list of the position of the vehicle |
+| 0x05 | Host | Status | Byte | 0: Standby; 1: In progress; 2: Paused |
+||| Time | Double | The current time in a stage |
+||| Score | Int | The score |
+||| Vehicle Position | Position | A list of the position of the vehicle |
 ||| Mileage | Double | The distance left the vehicle can move |
 ||| Order List | List&lt;Order&gt; | A list of the orders |
