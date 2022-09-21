@@ -39,8 +39,9 @@ Therefore, every packet shares the identical structure as belows:
 | List&lt;Type&gt; | $\text{Type.Size} \times \text{n} + 4$ | `[n: Int, Type, ...]` | Indeterminate length. `n` is the number of elements in the list. |
 | Tuple&lt;Type, N&gt; | $\text{Type.Size} \times \text{N}$ | `[Type, ...]` | Fixed length |
 | Position | 8 | `[x: Int, y: Int]` ||
+| Rectangle | 16 | `[Position, Position]` ||
 | ChargingPile | 8 | `[position: Position]` ||
-| Obstacle | 8 | `[position: Position]` ||
+| Obstacle | 16 | `[Rectangle]` ||
 | Order | 25 | `[departure_position: Position, destination_position: Position, scheduled_time: Double, is_taken: Bool]` ||
 
 ## Communication Process
