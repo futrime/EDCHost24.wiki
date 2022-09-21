@@ -66,14 +66,14 @@ We consider 0.1s as a tick.
 | 0x01 | Host | Obstacle List | List&lt;Obstacle&gt; | A list of obstacles |
 ||| Stage | Byte | 0: None; 1: First half; 2: Second half; 3: Overtime |
 ||| Duration | Double | The duration of the stage |
-||| Own Side's Charging Pile List | List&lt;Position&gt; | A list of own side's charging piles |
-||| Opponent's Charging Pile List | List&lt;Position&gt; | A list of opponent's charging piles |
+||| Own Side's Charging Pile List | List&lt;ChargingPile&gt; | A list of own side's charging piles |
+||| Opponent's Charging Pile List | List&lt;ChargingPile&gt; | A list of opponent's charging piles |
 
 * Set a charging pile
 
 | Packet ID | Send From | Field Name | Field Type | Notes |
 |---|---|---|---|---|
-| 0x02 | Slave | Charging Pile Position | Position | The position of the charging pile to set |
+| 0x02 | Slave | Charging Pile | ChargingPile | The charging pile to set |
 
 * Send status information
 
