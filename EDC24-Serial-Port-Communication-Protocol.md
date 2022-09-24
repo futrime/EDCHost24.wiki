@@ -74,7 +74,7 @@ We consider 0.1s as a tick.
 
 | Packet ID | Send From | Field Name | Field Type | Notes |
 |---|---|---|---|---|
-| 0x02 | Slave | Charging Pile | ChargingPile | The charging pile to set |
+| 0x02 | Slave ||| None |
 
 * Send status information
 
