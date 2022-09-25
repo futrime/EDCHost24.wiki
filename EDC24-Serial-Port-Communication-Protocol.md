@@ -35,14 +35,15 @@ Therefore, every packet shares the identical structure as belows:
 | Bool | 1 | `None` | A Byte treated as boolean, 0 is false but anything greater then that is true |
 | Int | 4 | `None` |  |
 | Unsigned Int | 4 | `None` |  |
+| Long | 8 | `None` ||
 | Double | 8 | `None` | A 64-bit double-precision number |
 | List&lt;Type&gt; | $\text{Type.Size} \times \text{n} + 4$ | `[n: Int, Type, ...]` | Indeterminate length. `n` is the number of elements in the list. |
 | Tuple&lt;Type, N&gt; | $\text{Type.Size} \times \text{N}$ | `[Type, ...]` | Fixed length |
 | Position | 8 | `[x: Int, y: Int]` ||
 | Rectangle | 16 | `[Position, Position]` ||
 | ChargingPile | 8 | `[position: Position]` ||
-| Obstacle | 16 | `[Rectangle]` ||
-| Order | 25 | `[departure_position: Position, destination_position: Position, scheduled_time: Double, is_taken: Bool]` ||
+| Barrier | 16 | `[Rectangle]` ||
+| Order | 25 | `[departure_position: Position, destination_position: Position, scheduled_time: Long, is_taken: Bool]` ||
 
 ## Communication Process
 
@@ -64,9 +65,9 @@ We consider 0.1s as a tick.
 
 | Packet ID | Send From | Field Name | Field Type | Notes |
 |---|---|---|---|---|
-| 0x01 | Host | Obstacle List | List&lt;Obstacle&gt; | A list of obstacles |
+| 0x01 | Host | Obstacle List | List&lt;Barrier&gt; | A list of barriers |
 ||| Stage | Byte | 0: None; 1: First half; 2: Second half; 3: Overtime |
-||| Duration | Double | The duration of the stage |
+||| Duration | Long | The duration of the stage in milliseconds |
 ||| Own Side's Charging Pile List | List&lt;ChargingPile&gt; | A list of own side's charging piles |
 ||| Opponent's Charging Pile List | List&lt;ChargingPile&gt; | A list of opponent's charging piles |
 
@@ -81,8 +82,8 @@ We consider 0.1s as a tick.
 | Packet ID | Send From | Field Name | Field Type | Notes |
 |---|---|---|---|---|
 | 0x05 | Host | Status | Byte | 0: Standby; 1: In progress; 2: Paused |
-||| Time | Double | The current time in a stage |
+||| Time | Long | The game time |
 ||| Score | Int | The score |
-||| Vehicle Position | Position | A list of the position of the vehicle |
-||| Mileage | Double | The distance left the vehicle can move |
+||| Vehicle Position | Position | The position of the vehicle |
+||| Mileage | Int | The distance left the vehicle can move |
 ||| Order List | List&lt;Order&gt; | A list of the orders |
