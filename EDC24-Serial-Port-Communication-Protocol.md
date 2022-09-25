@@ -76,7 +76,7 @@ We consider 0.1s as a tick.
 |---|---|---|---|---|
 | 0x02 | Slave ||| None |
 
-* Send status information
+* Get status information
 
 | Packet ID | Send From | Field Name | Field Type | Notes |
 |---|---|---|---|---|
