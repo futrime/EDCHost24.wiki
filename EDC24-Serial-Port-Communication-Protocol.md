@@ -7,7 +7,7 @@ The 2nd to 5th bytes are the number of bytes of the data.
 The 6th byte is a XOR checksum byte, which can be calculated by the program below:
 
 ```c
-char GetChecksum(const char source[], int count) {
+char CalculateChecksum(const char source[], int count) {
   char checksum = 0;
   for (int i = 0; i < count; ++i) {
     checksum ^= source[i];
