@@ -31,10 +31,9 @@ Therefore, every packet shares the identical structure as belows:
 
 | Type | Size (Bytes) | Structure | Notes |
 |---|---|---|---|
-| Byte | 1 | `None` |  |
+| Byte | 1 | `None` ||
 | Bool | 1 | `None` | A Byte treated as boolean, 0 is false but anything greater then that is true |
-| Int | 4 | `None` |  |
-| Unsigned Int | 4 | `None` |  |
+| Int | 4 | `None` ||
 | Long | 8 | `None` ||
 | Double | 8 | `None` | A 64-bit double-precision number |
 | List&lt;Type&gt; | $\text{Type.Size} \times \text{n} + 4$ | `[n: Int, Type, ...]` | Indeterminate length. `n` is the number of elements in the list. |
