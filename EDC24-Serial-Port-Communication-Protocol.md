@@ -23,7 +23,7 @@ Therefore, every packet shares the identical structure as belows:
 | Byte | Type | Notes |
 |---|---|---|
 | 0 | Byte | The packet ID |
-| 1 to 4 | Unsigned Int | The number of bytes of the data (N) |
+| 1 to 4 | Int | The number of bytes of the data (N) |
 | 5 | Byte | The checksum of the data |
 | 6 to N+5 |  | The data |
 
