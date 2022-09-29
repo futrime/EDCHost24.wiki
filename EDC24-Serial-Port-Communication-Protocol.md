@@ -21,7 +21,7 @@
 In a packet, the first 6 bytes are the header and the later bytes are the data.
 
 | Byte | Description |
-|---|---|---|
+|---|---|
 | 0 to 5 | The header of the packet |
 | 6 to N+6 | The data of the packet. N is the length of the data. |
 
