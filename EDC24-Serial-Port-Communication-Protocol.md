@@ -1,13 +1,42 @@
-This is the EDC24 Serial Port Communication Protocol Documentation.
+## Data Types
 
-The 1st byte is the packet ID, which indicates what type the packet is.
+| Type | Size (Bytes) | Structure | Description |
+|---|---|---|---|
+| Byte | 1 |||
+| Bool | 1 |||
+| Int | 4 |||
+| Long | 8 |||
+| Double | 8 |||
+| List&lt;Type&gt; | $\text{Type.Size} \times \text{n} + 4$ | `[n: Int, Type, ...]` | Indeterminate length. `n` is the number of elements in the list. |
+| Position | 8 | `[x: Int, y: Int]` ||
+| Rectangle | 16 | `[Position, Position]` ||
+| GameStage | 1 | `[Byte]` | Pre-match: 0; First half: 1; Second half: 2. |
+| GameStatus | 1 | `[Byte]` | Standby: 0; Running: 1. |
+| ChargingPile | 8 | `[position: Position]` ||
+| Barrier | 16 | `[Rectangle]` ||
+| Order | 25 | `[departure_position: Position, destination_position: Position, delivery_time_limit: Long, order_id: Int]` ||
 
-The 2nd to 5th bytes are the number of bytes of the data.
+## Packet Structure
 
-The 6th byte is a XOR checksum byte, which can be calculated by the program below:
+In a packet, the first 6 bytes are the header and the later bytes are the data.
+
+| Byte | Description |
+|---|---|---|
+| 0 to 5 | The header of the packet |
+| 6 to N+6 | The data of the packet. N is the length of the data. |
+
+### Header
+
+There are 6 bytes in the header as explained below:
+
+* The 1st byte is the packet ID, which indicates what type the packet is.
+
+* The 2nd to 5th bytes are an integer number, the number of bytes of the data.
+
+* The 6th byte is the XOR checksum byte of the data, which can be calculated by the program below:
 
 ```c
-char CalculateChecksum(const char source[], int count) {
+char CalculateChecksum(const char data[], int count) {
   char checksum = 0;
   for (int i = 0; i < count; ++i) {
     checksum ^= source[i];
@@ -16,73 +45,58 @@ char CalculateChecksum(const char source[], int count) {
 }
 ```
 
-Both the host and the slaves should calculate the checksum of the data when sending and receiving messages. If the calculated checksum doesn't match the checksum in the message, the message should be dropped in order to prevent unexpected exceptions.
+If the calculated checksum doesn't match the checksum provided by the header, the packet should be dropped to prevent unexpected exceptions.
 
-Therefore, every packet shares the identical structure as belows:
-
-| Byte | Type | Notes |
+| Byte | Type | Description |
 |---|---|---|
 | 0 | Byte | The packet ID |
 | 1 to 4 | Int | The number of bytes of the data (N) |
 | 5 | Byte | The checksum of the data |
-| 6 to N+5 |  | The data |
 
-## Data Types
+### Data
 
-| Type | Size (Bytes) | Structure | Notes |
-|---|---|---|---|
-| Byte | 1 | `None` ||
-| Bool | 1 | `None` | A Byte treated as boolean, 0 is false but anything greater then that is true |
-| Int | 4 | `None` ||
-| Long | 8 | `None` ||
-| Double | 8 | `None` | A 64-bit double-precision number |
-| List&lt;Type&gt; | $\text{Type.Size} \times \text{n} + 4$ | `[n: Int, Type, ...]` | Indeterminate length. `n` is the number of elements in the list. |
-| Tuple&lt;Type, N&gt; | $\text{Type.Size} \times \text{N}$ | `[Type, ...]` | Fixed length |
-| Position | 8 | `[x: Int, y: Int]` ||
-| Rectangle | 16 | `[Position, Position]` ||
-| ChargingPile | 8 | `[position: Position]` ||
-| Barrier | 16 | `[Rectangle]` ||
-| Order | 25 | `[departure_position: Position, destination_position: Position, scheduled_time: Long, is_taken: Bool]` ||
+There are various types of packets.
 
-## Communication Process
+* Get game information
 
-We consider 0.1s as a tick.
-
-* When the slave sends **Packet 0x00** to the host, the host will respond with **Packet 0x01** the next tick.
-* The slave can always send **Packet 0x02** to the host, but the host will not respond anyway.
-* The host sends **Packet 0x05** to the slave per tick unless the slave sends **Packet 0x00** last tick.
-
-> Warning: The slave should ONLY process the packet IDs listed below and DROP other packets, for there are some other packet IDs for debugging not listed.
-
-## Messages
-
-* Get site information
-
-| Packet ID | Send From | Field Name | Field Type | Notes |
+| Packet ID | Send From | Field Name | Field Type | Description |
 |---|---|---|---|---|
-| 0x00 | Slave ||| None |
+| 0x00 | Slave ||||
 
-| Packet ID | Send From | Field Name | Field Type | Notes |
+| Packet ID | Send From | Field Name | Field Type | Description |
 |---|---|---|---|---|
-| 0x01 | Host | Obstacle List | List&lt;Barrier&gt; | A list of barriers |
-||| Stage | Byte | 0: None; 1: First half; 2: Second half; 3: Overtime |
-||| Duration | Long | The duration of the stage in milliseconds |
-||| Own Side's Charging Pile List | List&lt;ChargingPile&gt; | A list of own side's charging piles |
-||| Opponent's Charging Pile List | List&lt;ChargingPile&gt; | A list of opponent's charging piles |
+| 0x01 | Host | Game Stage | GameStage ||
+||| Barrier List | List&lt;Barrier&gt; ||
+||| Game Half Duration | Long | The duration of the half of game in milliseconds. For pre-match, this field is always 0. |
+||| Own Side's Charging Pile List | List&lt;ChargingPile&gt; ||
+||| Opponent's Charging Pile List | List&lt;ChargingPile&gt; ||
 
 * Set a charging pile
 
 | Packet ID | Send From | Field Name | Field Type | Notes |
 |---|---|---|---|---|
-| 0x02 | Slave ||| None |
+| 0x02 | Slave ||||
 
-* Get status information
+* Get status
 
 | Packet ID | Send From | Field Name | Field Type | Notes |
 |---|---|---|---|---|
-| 0x05 | Host | Status | Byte | 0: Standby; 1: In progress; 2: Paused |
-||| Time | Long | The game time |
-||| Score | Int | The score |
-||| Vehicle Position | Position | The position of the vehicle |
-||| Mileage | Int | The distance left the vehicle can move |
-||| Order List | List&lt;Order&gt; | A list of the orders |
+| 0x05 | Host | Game Status | GameStatus ||
+||| Game Time | Long ||
+||| Score | Double ||
+||| Vehicle Position | Position ||
+||| Remaining Distance | Int | The distance the vehicle can still go. |
+||| Order In Delivery List | List&lt;Order&gt; ||
+||| Latest Pending Order | Order | The latest generated order that is pending for taking. |
+
+## Communication Details
+
+The gap between ticks is not fixed, depending on the refresh rate of the host.
+
+* When the slave sends **Packet 0x00** to the host, the host will respond with **Packet 0x01** the next tick.
+* The slave can always send **Packet 0x02** to the host, but the host will not respond anyway.
+* The host sends **Packet 0x05** to the slave every tick.
+
+> Warning: The slave should ONLY process the packet IDs listed below and DROP other packets, for there are some other packet IDs for debugging not listed.
+
+> Warning: The host will not overwrite the packet generated last tick but not completely sent. Meanwhile, the host will drop packets if the slave send too frequently.
