@@ -14,7 +14,7 @@
 | GameStatus | 1 | `[Byte]` | Standby: 0; Running: 1. |
 | ChargingPile | 8 | `[position: Position]` ||
 | Barrier | 16 | `[Rectangle]` ||
-| Order | 32 | `[departure_position: Position, destination_position: Position, delivery_time_limit: Long, value: Int, order_id: Int]` ||
+| Order | 32 | `[departure_position: Position, destination_position: Position, delivery_time_limit: Long, commission: Int, order_id: Int]` ||
 
 ## Packet Structure
 
