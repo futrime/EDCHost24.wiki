@@ -12,7 +12,7 @@
 | GameStatus | 1 | `[Byte]` | Standby: 0; Running: 1. |
 | ChargingPile | 8 | `[position: Position]` ||
 | Barrier | 16 | `[Rectangle]` ||
-| Order | 28 | `[departure_position: Position, destination_position: Position, delivery_time_limit: Int, commission: Float, order_id: Int]` ||
+| Order | 28 | `[departure_position: Position, destination_position: Position, delivery_time_limit: Int, commission: Float, order_id: Int]` | If no order is generated, order_id is -1. |
 
 ## Packet Structure
 
