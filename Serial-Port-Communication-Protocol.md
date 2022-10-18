@@ -1,4 +1,4 @@
-## Data Types
+### Data Types
 
 | Type | Size (Bytes) | Structure | Description |
 |---|---|---|---|
@@ -14,7 +14,7 @@
 | Barrier | 16 | `[Rectangle]` ||
 | Order | 28 | `[departure_position: Position, destination_position: Position, delivery_time_limit: Int, commission: Float, order_id: Int]` | If no order is generated, order_id is -1. |
 
-## Packet Structure
+### Packet Structure
 
 In a packet, the first 6 bytes are the header and the later bytes are the data.
 
@@ -23,7 +23,7 @@ In a packet, the first 6 bytes are the header and the later bytes are the data.
 | 0 to 5 | The header of the packet |
 | 6 to N+6 | The data of the packet. N is the length of the data. |
 
-### Header
+#### Header
 
 There are 6 bytes in the header as explained below:
 
@@ -51,7 +51,7 @@ If the calculated checksum doesn't match the checksum provided by the header, th
 | 1 to 4 | Int | The number of bytes of the data (N) |
 | 5 | Byte | The checksum of the data |
 
-### Data
+#### Data
 
 There are various types of packets.
 
@@ -87,7 +87,7 @@ There are various types of packets.
 ||| Order In Delivery List | List&lt;Order&gt; ||
 ||| Latest Pending Order | Order | The latest generated order that is pending for taking. |
 
-## Communication Details
+### Communication Details
 
 The gap between ticks is not fixed, depending on the refresh rate of the host.
 
