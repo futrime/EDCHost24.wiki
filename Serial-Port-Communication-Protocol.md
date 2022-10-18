@@ -3,18 +3,16 @@
 | Type | Size (Bytes) | Structure | Description |
 |---|---|---|---|
 | Byte | 1 |||
-| Bool | 1 |||
 | Int | 4 |||
-| Long | 8 |||
-| Double | 8 |||
-| List&lt;Type&gt; | $\text{Type.Size} \times \text{n} + 4$ | `[n: Int, Type, ...]` | Indeterminate length. `n` is the number of elements in the list. |
+| Float | 4 |||
+| List&lt;Type&gt; | $\text{Type.Size} \times \text{n} + 1$ | `[n: Byte, Type, ...]` | Indeterminate length. `n` is the number of elements in the list. |
 | Position | 8 | `[x: Int, y: Int]` ||
 | Rectangle | 16 | `[Position, Position]` ||
 | GameStage | 1 | `[Byte]` | Pre-match: 0; First half: 1; Second half: 2. |
 | GameStatus | 1 | `[Byte]` | Standby: 0; Running: 1. |
 | ChargingPile | 8 | `[position: Position]` ||
 | Barrier | 16 | `[Rectangle]` ||
-| Order | 34 | `[departure_position: Position, destination_position: Position, delivery_time_limit: Long, commission: Double, order_id: Int]` ||
+| Order | 26 | `[departure_position: Position, destination_position: Position, delivery_time_limit: Int, commission: Float, order_id: Int]` ||
 
 ## Packet Structure
 
@@ -31,7 +29,7 @@ There are 6 bytes in the header as explained below:
 
 * The 1st byte is the packet ID, which indicates what type the packet is.
 
-* The 2nd to 5th bytes are an integer number, the number of bytes of the data.
+* The 2nd to 5th bytes are a Int, the number of bytes of the data.
 
 * The 6th byte is the XOR checksum byte of the data, which can be calculated by the program below:
 
@@ -67,7 +65,7 @@ There are various types of packets.
 |---|---|---|---|---|
 | 0x01 | Host | Game Stage | GameStage ||
 ||| Barrier List | List&lt;Barrier&gt; ||
-||| Game Half Duration | Long | The duration of the half of game in milliseconds. For pre-match, this field is always 0. |
+||| Game Half Duration | Int | The duration of the half of game in milliseconds. For pre-match, this field is always 0. |
 ||| Own Side's Charging Pile List | List&lt;ChargingPile&gt; ||
 ||| Opponent's Charging Pile List | List&lt;ChargingPile&gt; ||
 
@@ -82,8 +80,8 @@ There are various types of packets.
 | Packet ID | Send From | Field Name | Field Type | Notes |
 |---|---|---|---|---|
 | 0x05 | Host | Game Status | GameStatus ||
-||| Game Time | Long ||
-||| Score | Double ||
+||| Game Time | Int ||
+||| Score | Float ||
 ||| Vehicle Position | Position ||
 ||| Remaining Distance | Int | The distance the vehicle can still go. |
 ||| Order In Delivery List | List&lt;Order&gt; ||
