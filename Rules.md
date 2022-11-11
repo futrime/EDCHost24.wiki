@@ -194,13 +194,13 @@
   
   设“订单”的最大配送时长为$T$秒，“配送”花费的时长为$t$秒，“订单”的佣金为$X$分，分数增加$Y$分，则有：
   
-  $Y = \max \{X - \max\{5 * (t - T), 0\}, 0\}$。
+  $Y = \max \{X - \max\{5 \times (t - T), 0\}, 0\}$。
 
 * “小车位置”超过5秒未发生变化：
   
   设“小车位置”未发生变化的持续时间为$t$秒，分数减少$Y$分，则有：
   
-  $Y = 5 * \max\{t - 5, 0\}$
+  $Y = 5 \times \max\{t - 5, 0\}$
 
 ### “小车”
 
@@ -217,7 +217,7 @@
 * 控制器
   
   “小车”允许使用的的控制器包括：一、任何基于STM32系列微处理器的控制器；二、任何FPGA控制器；三、任何Arduino官方控制器（不含任何第三方兼容控制器）；四、任何满足（1）所有运算单元频率之和不高于256MHz且（2）所有易失性存储（RAM）容量之和不高于1MB且（3）所有非易失性存储（ROM、FLASH等）容量之和不高于4MB的控制器。若使用非基于STM32系列微处理器的控制器，需要向官方申请，审核通过方可使用。
-
+  
   请注意，不允许通过任何通讯方式使用外置计算模块（如RK3399计算板、树莓派计算板、Jetson Nano计算板等），不允许使用任何自带无线通讯模块的控制器。
 
 * 外围设备
@@ -234,27 +234,27 @@
 
 ### Data Types
 
-| Type | Size (Bytes) | Structure | Description |
-|---|---|---|---|
-| Byte | 1 |||
-| Int | 4 |||
-| Float | 4 |||
-| List&lt;Type&gt; | $\text{Type.Size} \times \text{n} + 1$ | `[n: Byte, Type, ...]` | Indeterminate length. `n` is the number of elements in the list. |
-| Position | 8 | `[x: Int, y: Int]` ||
-| Rectangle | 16 | `[Position, Position]` ||
-| GameStage | 1 | `[Byte]` | Pre-match: 0; First half: 1; Second half: 2. |
-| GameStatus | 1 | `[Byte]` | Standby: 0; Running: 1. |
-| ChargingPile | 8 | `[position: Position]` ||
-| Barrier | 16 | `[Rectangle]` ||
-| Order | 28 | `[departure_position: Position, destination_position: Position, delivery_time_limit: Int, commission: Float, order_id: Int]` | If no order is generated, order_id is -1. |
+| Type             | Size (Bytes)                           | Structure                                                                                                                    | Description                                                      |
+| ---------------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Byte             | 1                                      |                                                                                                                              |                                                                  |
+| Int              | 4                                      |                                                                                                                              |                                                                  |
+| Float            | 4                                      |                                                                                                                              |                                                                  |
+| List&lt;Type&gt; | $\text{Type.Size} \times \text{n} + 1$ | `[n: Byte, Type, ...]`                                                                                                       | Indeterminate length. `n` is the number of elements in the list. |
+| Position         | 8                                      | `[x: Int, y: Int]`                                                                                                           |                                                                  |
+| Rectangle        | 16                                     | `[Position, Position]`                                                                                                       |                                                                  |
+| GameStage        | 1                                      | `[Byte]`                                                                                                                     | Pre-match: 0; First half: 1; Second half: 2.                     |
+| GameStatus       | 1                                      | `[Byte]`                                                                                                                     | Standby: 0; Running: 1.                                          |
+| ChargingPile     | 8                                      | `[position: Position]`                                                                                                       |                                                                  |
+| Barrier          | 16                                     | `[Rectangle]`                                                                                                                |                                                                  |
+| Order            | 28                                     | `[departure_position: Position, destination_position: Position, delivery_time_limit: Int, commission: Float, order_id: Int]` | If no order is generated, order_id is -1.                        |
 
 ### Packet Structure
 
 In a packet, the first 6 bytes are the header and the later bytes are the data.
 
-| Byte | Description |
-|---|---|
-| 0 to 5 | The header of the packet |
+| Byte     | Description                                          |
+| -------- | ---------------------------------------------------- |
+| 0 to 5   | The header of the packet                             |
 | 6 to N+6 | The data of the packet. N is the length of the data. |
 
 #### Header
@@ -279,11 +279,11 @@ char CalculateChecksum(const char data[], int count) {
 
 If the calculated checksum doesn't match the checksum provided by the header, the packet should be dropped to prevent unexpected exceptions.
 
-| Byte | Type | Description |
-|---|---|---|
-| 0 | Byte | The packet ID |
-| 1 to 4 | Int | The number of bytes of the data (N) |
-| 5 | Byte | The checksum of the data |
+| Byte   | Type | Description                         |
+| ------ | ---- | ----------------------------------- |
+| 0      | Byte | The packet ID                       |
+| 1 to 4 | Int  | The number of bytes of the data (N) |
+| 5      | Byte | The checksum of the data            |
 
 #### Data
 
@@ -292,34 +292,34 @@ There are various types of packets.
 * Get game information
 
 | Packet ID | Send From | Field Name | Field Type | Description |
-|---|---|---|---|---|
-| 0x00 | Slave ||||
+| --------- | --------- | ---------- | ---------- | ----------- |
+| 0x00      | Slave     |            |            |             |
 
-| Packet ID | Send From | Field Name | Field Type | Description |
-|---|---|---|---|---|
-| 0x01 | Host | Game Stage | GameStage ||
-||| Barrier List | List&lt;Barrier&gt; ||
-||| Game Half Duration | Int | The duration of the half of game in milliseconds. For pre-match, this field is always 0. |
-||| Own Side's Charging Pile List | List&lt;ChargingPile&gt; ||
-||| Opponent's Charging Pile List | List&lt;ChargingPile&gt; ||
+| Packet ID | Send From | Field Name                    | Field Type               | Description                                                                              |
+| --------- | --------- | ----------------------------- | ------------------------ | ---------------------------------------------------------------------------------------- |
+| 0x01      | Host      | Game Stage                    | GameStage                |                                                                                          |
+|           |           | Barrier List                  | List&lt;Barrier&gt;      |                                                                                          |
+|           |           | Game Half Duration            | Int                      | The duration of the half of game in milliseconds. For pre-match, this field is always 0. |
+|           |           | Own Side's Charging Pile List | List&lt;ChargingPile&gt; |                                                                                          |
+|           |           | Opponent's Charging Pile List | List&lt;ChargingPile&gt; |                                                                                          |
 
 * Set a charging pile
 
 | Packet ID | Send From | Field Name | Field Type | Notes |
-|---|---|---|---|---|
-| 0x02 | Slave ||||
+| --------- | --------- | ---------- | ---------- | ----- |
+| 0x02      | Slave     |            |            |       |
 
 * Get status
 
-| Packet ID | Send From | Field Name | Field Type | Notes |
-|---|---|---|---|---|
-| 0x05 | Host | Game Status | GameStatus ||
-||| Game Time | Int ||
-||| Score | Float ||
-||| Vehicle Position | Position ||
-||| Remaining Distance | Int | The distance the vehicle can still go. |
-||| Order In Delivery List | List&lt;Order&gt; ||
-||| Latest Pending Order | Order | The latest generated order that is pending for taking. |
+| Packet ID | Send From | Field Name             | Field Type        | Notes                                                  |
+| --------- | --------- | ---------------------- | ----------------- | ------------------------------------------------------ |
+| 0x05      | Host      | Game Status            | GameStatus        |                                                        |
+|           |           | Game Time              | Int               |                                                        |
+|           |           | Score                  | Float             |                                                        |
+|           |           | Vehicle Position       | Position          |                                                        |
+|           |           | Remaining Distance     | Int               | The distance the vehicle can still go.                 |
+|           |           | Order In Delivery List | List&lt;Order&gt; |                                                        |
+|           |           | Latest Pending Order   | Order             | The latest generated order that is pending for taking. |
 
 ### Communication Details
 
