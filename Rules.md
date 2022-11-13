@@ -1,4 +1,4 @@
-# 第24届电子设计大赛赛题和规则<span style="font-size: 1rem; font-weight: 1;">v24.1.5</span>
+# 第24届电子设计大赛赛题和规则<span style="font-size: 1rem; font-weight: 1;">v24.1.6</span>
 
 ## 赛题背景
 
