@@ -1,4 +1,4 @@
-# 第24届电子设计大赛赛题和规则<span style="font-size: 1rem; font-weight: 1;">v24.1.6</span>
+# 第24届电子设计大赛赛题和规则<span style="font-size: 1rem; font-weight: 1;">v24.2.0</span>
 
 ## 赛题背景
 
@@ -222,7 +222,7 @@
 
 * 外围设备
   
-  “小车”允许自行更换外围设备。比赛时，“小车”上不允许承载除用于与上位机通讯的通讯模块外的任何通讯模块和线缆。
+  “小车”允许自行更换外围设备。比赛时，“小车”上不允许承载除用于与上位机通讯的通讯模块外的任何通讯模块和线缆。除控制器上自带的LED外，“小车”上不允许承载任何光源、任何饱和度较高的色块或其它可能对上位机色块识别产生干扰的物品。
 
 * 禁止事项
   
@@ -237,33 +237,38 @@
 | Type             | Size (Bytes)                           | Structure                                                                                                                    | Description                                                      |
 | ---------------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
 | Byte             | 1                                      |                                                                                                                              |                                                                  |
+| Short            | 2                                      |                                                                                                                              |                                                                  |
 | Int              | 4                                      |                                                                                                                              |                                                                  |
 | Float            | 4                                      |                                                                                                                              |                                                                  |
 | List&lt;Type&gt; | $\text{Type.Size} \times \text{n} + 1$ | `[n: Byte, Type, ...]`                                                                                                       | Indeterminate length. `n` is the number of elements in the list. |
-| Position         | 8                                      | `[x: Int, y: Int]`                                                                                                           |                                                                  |
-| Rectangle        | 16                                     | `[Position, Position]`                                                                                                       |                                                                  |
+| Position         | 4                                      | `[x: Short, y: Short]`                                                                                                           |                                                                  |
+| Rectangle        | 8                                     | `[Position, Position]`                                                                                                       |                                                                  |
 | GameStage        | 1                                      | `[Byte]`                                                                                                                     | Pre-match: 0; First half: 1; Second half: 2.                     |
 | GameStatus       | 1                                      | `[Byte]`                                                                                                                     | Standby: 0; Running: 1.                                          |
-| ChargingPile     | 8                                      | `[position: Position]`                                                                                                       |                                                                  |
-| Barrier          | 16                                     | `[Rectangle]`                                                                                                                |                                                                  |
-| Order            | 28                                     | `[departure_position: Position, destination_position: Position, delivery_time_limit: Int, commission: Float, order_id: Int]` | If no order is generated, order_id is -1.                        |
+| ChargingPile     | 4                                      | `[position: Position]`                                                                                                       |                                                                  |
+| Barrier          | 8                                     | `[Rectangle]`                                                                                                                |                                                                  |
+| Order            | 18                                     | `[departure_position: Position, destination_position: Position, delivery_time_limit: Int, commission: Float, order_id: Short]` | If no order is generated, order_id is -1.                        |
 
 ### Packet Structure
 
-In a packet, the first 6 bytes are the header and the later bytes are the data.
+In a packet, the first 8 bytes are the header and the later bytes are the data.
 
 | Byte     | Description                                          |
 | -------- | ---------------------------------------------------- |
-| 0 to 5   | The header of the packet                             |
-| 6 to N+6 | The data of the packet. N is the length of the data. |
+| 0        | Always 0x55                                          |
+| 1        | Always 0xAA                                          |
+| 2 to 5   | The information of the packet                        |
+| 6 to N+5 | The data of the packet. N is the length of the data. |
 
 #### Header
 
-There are 6 bytes in the header as explained below:
+There are 8 bytes in the header as explained below:
 
-* The 1st byte is the packet ID, which indicates what type the packet is.
+* The 1st byte is 0x55 and the 2nd byte is 0xAA.
 
-* The 2nd to 5th bytes are a Int, the number of bytes of the data.
+* The 3st byte is the packet ID, which indicates what type the packet is.
+
+* The 4th and 5th bytes are a Short, the number of bytes of the data.
 
 * The 6th byte is the XOR checksum byte of the data, which can be calculated by the program below:
 
