@@ -238,6 +238,7 @@
 | ---------------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
 | Byte             | 1                                      |                                                                                                                              |                                                                  |
 | Short            | 2                                      |                                                                                                                              |                                                                  |
+| Unsigned Short   | 2                                      |                                                                                                                              |                                                                  |
 | Int              | 4                                      |                                                                                                                              |                                                                  |
 | Float            | 4                                      |                                                                                                                              |                                                                  |
 | List&lt;Type&gt; | $\text{Type.Size} \times \text{n} + 1$ | `[n: Byte, Type, ...]`                                                                                                       | Indeterminate length. `n` is the number of elements in the list. |
@@ -257,7 +258,9 @@ In a packet, the first 8 bytes are the header and the later bytes are the data.
 | -------- | ---------------------------------------------------- |
 | 0        | Always 0x55                                          |
 | 1        | Always 0xAA                                          |
-| 2 to 5   | The information of the packet                        |
+| 2        | Byte | The packet ID                       |
+| 3 to 4   | Unsigned Short  | The number of bytes of the data (N) |
+| 5        | Byte | The checksum of the data            |
 | 6 to N+5 | The data of the packet. N is the length of the data. |
 
 #### Header
@@ -283,12 +286,6 @@ char CalculateChecksum(const char data[], int count) {
 ```
 
 If the calculated checksum doesn't match the checksum provided by the header, the packet should be dropped to prevent unexpected exceptions.
-
-| Byte   | Type | Description                         |
-| ------ | ---- | ----------------------------------- |
-| 0      | Byte | The packet ID                       |
-| 1 to 4 | Int  | The number of bytes of the data (N) |
-| 5      | Byte | The checksum of the data            |
 
 #### Data
 
