@@ -257,9 +257,9 @@ In a packet, the first 8 bytes are the header and the later bytes are the data.
 | -------- | ---------------------------------------------------- |
 | 0        | Always 0x55                                          |
 | 1        | Always 0xAA                                          |
-| 2        | Byte | The packet ID                       |
-| 3 to 4   | Short  | The number of bytes of the data (N) |
-| 5        | Byte | The checksum of the data            |
+| 2        | Byte. The packet ID                       |
+| 3 to 4   | Short. The number of bytes of the data (N) |
+| 5        | Byte. The checksum of the data            |
 | 6 to N+5 | The data of the packet. N is the length of the data. |
 
 #### Header
