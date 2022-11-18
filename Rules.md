@@ -1,4 +1,4 @@
-# 第24届电子设计大赛赛题和规则<span style="font-size: 1rem; font-weight: 1;">v24.2.0</span>
+# 第24届电子设计大赛赛题和规则<span style="font-size: 1rem; font-weight: 1;">v24.2.1</span>
 
 ## 赛题背景
 
@@ -321,6 +321,12 @@ There are various types of packets.
 |           |           | Remaining Distance     | Int               | The distance the vehicle can still go.                 |
 |           |           | Order In Delivery List | List&lt;Order&gt; |                                                        |
 |           |           | Latest Pending Order   | Order             | The latest generated order that is pending for taking. |
+
+* Force to take or deliver an order
+
+| Packet ID | Send From | Field Name | Field Type | Notes               |
+| --------- | --------- | ---------- | ---------- | ------------------- |
+| 0x06      | Slave     | Action     | Byte       | Take: 0; Deliver: 1 |
 
 ### Communication Details
 
