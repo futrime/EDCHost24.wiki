@@ -335,6 +335,7 @@ The gap between ticks is not fixed, depending on the refresh rate of the host.
 * When the slave sends **Packet 0x00** to the host, the host will respond with **Packet 0x01** the next tick.
 * The slave can always send **Packet 0x02** to the host, but the host will not respond anyway.
 * The host sends **Packet 0x05** to the slave every tick.
+* The slave can send **Packet 0x06** to the host when it is very close to the departure or destination of an order to take or deliver it.
 
 > Warning: The slave should ONLY process the packet IDs listed below and DROP other packets, for there are some other packet IDs for debugging not listed.
 
