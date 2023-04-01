@@ -322,12 +322,6 @@ There are various types of packets.
 |           |           | Order In Delivery List | List&lt;Order&gt; |                                                        |
 |           |           | Latest Pending Order   | Order             | The latest generated order that is pending for taking. |
 
-* Force to take or deliver an order
-
-| Packet ID | Send From | Field Name | Field Type | Notes               |
-| --------- | --------- | ---------- | ---------- | ------------------- |
-| 0x06      | Slave     | Action     | Byte       | Take: 0; Deliver: 1 |
-
 ### Communication Details
 
 The gap between ticks is not fixed, depending on the refresh rate of the host.
