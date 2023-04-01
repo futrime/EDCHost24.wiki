@@ -310,7 +310,7 @@ There are various types of packets.
 | --------- | --------- | ---------- | ---------- | ----- |
 | 0x02      | Slave     |            |            |       |
 
-* Get status
+* Push status
 
 | Packet ID | Send From | Field Name             | Field Type        | Notes                                                  |
 | --------- | --------- | ---------------------- | ----------------- | ------------------------------------------------------ |
