@@ -1,4 +1,4 @@
-# 第24届电子设计大赛赛题和规则<span style="font-size: 1rem; font-weight: 1;">v24.3.0</span>
+# 第24届电子设计大赛赛题和规则<span style="font-size: 1rem; font-weight: 1;">v24.4.0</span>
 
 ## 赛题背景
 
@@ -131,6 +131,8 @@
 注意，每个回合开始时，“小车位置”应当在“周边区域”内。
 
 若比赛过程中，“小车”出现与预期不符的行为，选手可以申请暂停比赛，进行调整，并将“小车”置于回合开始时的“小车位置”以继续比赛。每次申请暂停比赛时，都会受到一次“惩罚”。同时，“小车”的“续航”将会减少比赛暂停时“小车位置”与比赛继续时“小车位置”间的曼哈顿距离。
+
+若比赛过程中，“小车”出现通信失效的情况，且无法自行恢复，将无法参与后续比赛。上位机仅允许在比赛开始前进行配对连接。
 
 ### 任务
 
@@ -324,12 +326,11 @@ There are various types of packets.
 
 ### Communication Details
 
-The gap between ticks is not fixed, depending on the refresh rate of the host.
+The gap between ticks is not fixed, depending on the refresh rate of the host. To avoid too frequent transmission which may slow down the client, the minimum gap is set to 50ms.
 
 * When the slave sends **Packet 0x00** to the host, the host will respond with **Packet 0x01** the next tick.
 * The slave can always send **Packet 0x02** to the host, but the host will not respond anyway.
 * The host sends **Packet 0x05** to the slave every tick.
-* The slave can send **Packet 0x06** to the host when it is very close to the departure or destination of an order to take or deliver it.
 
 > Warning: The slave should ONLY process the packet IDs listed below and DROP other packets, for there are some other packet IDs for debugging not listed.
 
